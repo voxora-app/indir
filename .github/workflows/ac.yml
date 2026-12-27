@@ -1,0 +1,33 @@
+name: Web surumunu /ac/ altina koy
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+  push:
+    paths: ['.github/workflows/ac.yml']
+permissions:
+  contents: write
+jobs:
+  ac:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: isabilyeli-ui/Voxora-
+          path: _kaynak
+      - name: Kur
+        run: |
+          sha=$(git -C _kaynak rev-parse HEAD)
+          [ "$sha" = "$(cat ac/.kaynak 2>/dev/null)" ] && { echo "guncel"; exit 0; }
+          pip install pillow
+          (cd _kaynak && python3 -c "import setup; setup.web()")
+          rm -rf ac && cp -r _kaynak/www ac && rm -rf _kaynak
+          sed -i 's#https://isabilyeli-ui.github.io/Voxora-/#https://voxora-app.github.io/indir/ac/#g' ac/index.html
+          echo "$sha" > ac/.kaynak
+          test -s ac/index.html && test -s ac/hls.min.js && test -s ac/mpegts.js
+          git config user.name voxora-app
+          git config user.email voxora-app@users.noreply.github.com
+          git add -A ac
+          git commit -m "web surumu guncellendi"
+          git push
