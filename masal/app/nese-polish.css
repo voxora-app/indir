@@ -1,0 +1,40 @@
+/* Picture-first game menus, with spoken labels retained for accessibility. */
+#all-games-menu .world-card>strong,#all-games-menu .world-card>small,#all-games-menu .game-symbol{display:none!important}
+#all-games-menu .world-card:after{background:none!important}
+#all-games-menu .world-card{padding:0!important;border:3px solid var(--ui-edge);transition:transform .16s,box-shadow .16s;box-shadow:inset 0 0 0 3px #ffffff33,0 5px 0 #0003}
+#all-games-menu .world-card:active{transform:scale(.96);box-shadow:0 1px 0 #0003}
+#all-games-menu .world-card:focus-visible{outline:4px solid #fff6ad;outline-offset:2px}
+#all-games-menu .all-games-grid{gap:clamp(7px,1.6vw,18px)}
+#all-games-menu header button span{display:none}
+#all-games-menu header>div>small{display:none}
+#all-games-menu header h1,#cosmic-menu[data-category="games"] h1{font-family:ui-rounded,'Trebuchet MS',system-ui!important;font-weight:950!important;letter-spacing:.025em;color:#fff3b1!important;text-shadow:0 3px 0 #704477,0 5px 12px #1118;font-size:clamp(23px,4.7vw,42px)!important}
+#cosmic-menu[data-category="games"] .category-tile>strong,#cosmic-menu[data-category="games"] .category-tile>small,#cosmic-menu[data-category="games"] .tile-foot,#cosmic-menu[data-category="games"] .category-number{display:none!important}
+html[data-display-theme] #cosmic-menu[data-category="games"] .category-tile{padding:0!important;min-height:0!important;overflow:hidden}
+html[data-display-theme] #cosmic-menu[data-category="games"] .category-picture{width:100%!important;height:100%!important;max-height:none!important;margin:0!important;flex:1;aspect-ratio:auto!important;border:0!important}
+#cosmic-menu[data-category="games"] .category-picture img{width:100%;height:100%;object-fit:contain!important}
+#cosmic-menu[data-category="games"] .cosmic-title>span,#cosmic-menu[data-category="games"] .cosmic-title>p,#cosmic-menu[data-category="games"] footer{display:none!important}
+#cosmic-menu[data-category="games"] .cosmic-shell{display:flex;flex-direction:column;height:100%;min-height:0}
+#cosmic-menu[data-category="games"] .cosmic-grid{flex:1;min-height:0}
+#cosmic-menu[data-category="games"]{height:calc(100dvh - var(--lullaby-height,66px) - env(safe-area-inset-top));overflow:hidden;box-sizing:border-box}
+/* The whole game surface occupies the available viewport, with visible controls. */
+html[data-display-theme] body.game-immersive #mb-studio .studio-main,html[data-display-theme] body.game-menu-immersive #mb-studio .studio-main{top:calc(var(--lullaby-height,66px) + env(safe-area-inset-top))!important;left:0!important;right:0!important;bottom:calc(84px + env(safe-area-inset-bottom))!important}
+html[data-display-theme] body.game-immersive #mb-studio,html[data-display-theme] body.game-menu-immersive #mb-studio{background:var(--ui-bg)!important}
+@media(orientation:landscape) and (max-height:550px){html[data-display-theme] body.game-immersive #mb-studio .studio-main,html[data-display-theme] body.game-menu-immersive #mb-studio .studio-main{top:calc(var(--lullaby-height,58px) + env(safe-area-inset-top))!important;right:calc(154px + env(safe-area-inset-right))!important;bottom:env(safe-area-inset-bottom)!important}}
+/* Clean, independent apples stay above the menus while falling. */
+.harvest-apple{position:fixed!important;z-index:99990!important;pointer-events:none!important;display:block!important;filter:drop-shadow(0 6px 5px #0003);animation:harvest-restored 1.25s cubic-bezier(.35,.03,.8,.6) both!important}
+.harvest-apple svg{display:block;width:100%;height:100%}
+@keyframes harvest-restored{0%{opacity:1;transform:translate(0,0) rotate(0)}78%{opacity:1}100%{opacity:0;transform:translate(var(--harvest-x),var(--harvest-y)) rotate(var(--harvest-turn))}}
+@media(prefers-reduced-motion:reduce){.harvest-apple{animation-duration:.25s!important}}
+/* Pamuk's paint palette, including the new bucket tool. */
+#mb-studio .selected-paint{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0;color:var(--ui-text,#54374a)}
+.selected-paint i{display:block;width:30px;height:30px;border:3px solid white;border-radius:50%;box-shadow:0 0 0 1px #594867}
+.selected-paint span{font-size:13px}
+#mb-studio .palette button[data-color]{width:44px!important;height:44px!important;min-width:44px;border:3px solid #fff!important;background:var(--paint-color)!important;border-radius:50%;position:relative;box-shadow:0 2px 4px #0004}
+#mb-studio .palette button[data-color][aria-pressed="true"]{outline:3px solid var(--ui-edge,#604176);outline-offset:2px}
+#mb-studio .palette button[data-color][aria-pressed="true"]:after{content:'✓';position:absolute;inset:6px;border-radius:50%;background:#263049c9;color:white;font:900 19px/26px system-ui}
+#mb-studio .paint-panel [data-tool]{min-height:48px;min-width:68px}
+#mb-studio .paint-panel [data-tool="bucket"][aria-pressed="true"]{outline:3px solid var(--ui-edge,#c27c45);outline-offset:2px}
+#mb-studio .paint-panel:has([data-tool="bucket"][aria-pressed="true"]) .size-control{display:none}
+#mb-studio .paint-panel:has([data-tool="bucket"][aria-pressed="true"]) canvas{cursor:crosshair}
+.garden-home{min-width:65px!important;border-width:2px!important}
+.garden-home small{white-space:normal;max-width:57px;line-height:1.1}

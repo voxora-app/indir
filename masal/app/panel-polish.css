@@ -1,0 +1,39 @@
+/* Twelve choices, one complete panel: six above and six below. */
+html body #all-games-menu{box-sizing:border-box;overflow:hidden!important;padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))!important;gap:8px!important;height:100dvh!important}
+html body #all-games-menu>header{height:48px!important;min-height:0!important;max-height:48px!important;margin:0!important;box-sizing:border-box}
+html body #all-games-menu>header h1{font-size:clamp(21px,3vw,34px)!important;margin:0!important}
+html body #all-games-menu .all-games-grid{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;gap:clamp(6px,1vw,14px)!important;min-height:0!important;min-width:0!important;width:100%!important;flex:1!important;overflow:hidden!important;margin:0!important;padding:0!important;box-sizing:border-box}
+html body #all-games-menu .world-card{min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important;overflow:hidden!important;padding:0!important;border-radius:clamp(12px,1.7vw,24px)!important;box-sizing:border-box;box-shadow:0 3px 0 #0004,inset 0 0 0 1px #ffffff55}
+html body #all-games-menu .world-card>img,html body #all-games-menu .world-card>.game-illustration{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;border-radius:inherit}
+/* Full picture buttons with readable captions. */
+html body #bottom-controls .control-cells{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
+html body #bottom-controls .control-cells button{position:relative!important;isolation:isolate;overflow:hidden!important;display:flex!important;align-items:flex-end!important;justify-content:flex-start!important;min-height:120px!important;height:clamp(120px,16vh,168px);padding:0!important;border:2px solid var(--ui-edge)!important;border-radius:20px!important;box-shadow:0 4px 0 #0003!important}
+html body #bottom-controls .control-cells .control-photo{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;border-radius:0!important;margin:0!important;box-shadow:none!important;z-index:-2}
+html body #bottom-controls .control-cells .control-photo img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;opacity:1!important}
+html body #bottom-controls .control-cells .control-copy{display:block!important;width:100%;padding:23px 10px 9px!important;background:linear-gradient(transparent,#102039ed 44%)!important;color:#fff!important;box-sizing:border-box;text-shadow:0 1px 3px #000}
+html body #bottom-controls .control-copy strong{font:900 clamp(13px,1.5vw,18px)/1.15 ui-rounded,'Trebuchet MS',system-ui!important;color:#fff!important;display:block}
+html body #bottom-controls .control-copy small{color:#eef5ff!important}
+html body #bottom-controls .control-cells .control-picture{position:absolute!important;right:8px;top:7px;width:52px!important;height:52px!important;filter:drop-shadow(0 3px 3px #0004)!important;opacity:1!important;border:2px solid #fff9;border-radius:18px;box-sizing:border-box}
+html body #bottom-controls [data-control-group=sections] .control-cells button{height:clamp(135px,19vh,185px);min-height:135px!important}
+html body #bottom-controls .controls-scroll{display:none!important}
+html body #bottom-controls .control-group{margin-bottom:18px}
+html body #bottom-controls .control-group h3{font:850 14px ui-rounded,system-ui;letter-spacing:.03em;color:var(--ui-text)}
+html body #bottom-controls .theme-options{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+html body #bottom-controls .theme-options button{padding:0 0 12px!important;overflow:hidden!important;border-radius:19px!important;gap:7px!important;min-height:150px!important;border:2px solid var(--ui-edge)!important;text-align:center;box-shadow:0 4px 0 #0002!important}
+html body #bottom-controls .theme-options .reference-preview{width:100%!important;height:105px!important;object-fit:cover;border:0!important;border-radius:0!important;margin:0!important}
+html body #bottom-controls .theme-options .theme-swatch{display:none!important}
+html body #bottom-controls .theme-options strong{font:850 15px ui-rounded,system-ui;padding:0 5px}
+html body #bottom-controls .theme-options small{font-size:12px;padding:0 5px}
+html body #bottom-controls .button-sample{width:64px;height:48px;font-size:30px;border-radius:14px}
+html body #bottom-controls .personal-settings fieldset{background:color-mix(in srgb,var(--ui-button) 40%,transparent);border-radius:20px;padding:16px}
+html body #bottom-controls .screen-preferences{margin:12px 0 20px}.screen-preferences button{display:flex;align-items:center;gap:15px;width:100%;text-align:left;border-radius:18px!important;padding:14px!important}.screen-preferences strong,.screen-preferences small{display:block}.screen-preferences small{font-size:12px;color:var(--ui-muted)}.screen-art{display:grid;place-items:center;width:62px;height:52px;background:linear-gradient(145deg,#96e0f5,#7b8bd5);color:#fff;font:900 44px system-ui;border:3px solid #e9f9ff;border-radius:13px;box-shadow:0 4px 0 #0003}
+@media(orientation:landscape) and (max-height:500px){html body #all-games-menu{gap:6px!important;padding:5px 7px 7px!important}html body #all-games-menu>header{height:42px!important;max-height:42px!important}html body #all-games-menu>header h1{font-size:24px!important}html body #bottom-controls .control-cells button{min-height:105px!important;height:105px!important}html body #bottom-controls [data-control-group=sections] .control-cells button{min-height:115px!important;height:115px!important}}
+@media(max-width:600px) and (orientation:portrait){html body #all-games-menu .all-games-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(4,minmax(0,1fr))!important}html body #bottom-controls .control-cells{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body #bottom-controls .theme-options{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+html body.game-immersive #mb-studio{margin:0!important}
+html body #bottom-controls .control-cells .control-copy{position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;z-index:2;padding:26px 9px 8px!important;text-align:left!important}
+html body #bottom-controls .settings-section-icon{display:inline-flex;vertical-align:middle;margin-right:8px;color:var(--ui-edge)}html body #bottom-controls .settings-section-icon svg{width:26px;height:26px;filter:drop-shadow(0 2px 0 #0002)}
+.screen-art svg{width:42px;height:42px;display:block}
+html[data-button-look=glass] body #bottom-controls .control-cells button{box-shadow:inset 0 1px 0 #fffd,0 5px 14px #0003!important;border-color:#ffffffaa!important}
+html[data-button-look=soft] body #bottom-controls .control-cells button{box-shadow:0 3px 10px #0002!important;border-radius:26px!important}
+html[data-controls-density=compact] body #bottom-controls .control-cells button{height:110px!important;min-height:110px!important}
+html.large-targets body #bottom-controls .control-cells button{height:145px!important;min-height:145px!important}

@@ -1,0 +1,10 @@
+
+.desk{background:repeating-linear-gradient(2deg,#a9754220 0 1px,transparent 1px 9px),linear-gradient(110deg,#d9ad76,#f1d7ae 48%,#d4a36e)!important}
+.desk-friends{position:absolute;inset:0;pointer-events:none;user-select:none}
+.desk-friend{position:absolute;width:13%;height:23%;background-image:url('friends-atlas.png');background-size:400% 200%;background-repeat:no-repeat;filter:drop-shadow(0 5px 3px #79512d33)}
+.friend-0{left:0;top:0;background-position:0 0}.friend-1{left:0;top:35%;background-position:33.333333% 0}.friend-2{left:0;top:64%;background-position:66.666667% 0}.friend-3{right:13%;top:0;background-position:100% 0}.friend-4{right:0;top:17%;background-position:0 100%}.friend-5{right:0;top:65%;background-position:33.333333% 100%}.friend-6{left:63%;top:0;background-position:66.666667% 100%}
+.desk .paper{left:23%;top:23%;width:56%;height:55%;border:7px solid #775035;outline:2px solid #f8e3bd;box-shadow:inset 0 0 8px #0002,5px 6px 12px #68422355;border-radius:3px}
+.desk .history{left:15%;top:29%}.desk .camera{left:15%}.desk .tool-dock{right:13%;top:28%;gap:8px}.desk .tool-btn{min-width:50px;padding:5px;font-size:11px}.desk .tool-figure{font-size:22px}
+@media(max-width:760px){.desk .paper{left:15%;width:70%;top:23%;height:53%;border-width:4px}.desk .history{left:0;top:26%;gap:5px}.desk .tool-dock{right:0;top:36%;gap:5px}.desk .tool-btn{min-width:44px;padding:3px;font-size:10px}.desk .tool-figure{font-size:18px}.desk .camera{left:14%}.desk-friend{width:14%;height:17%}.friend-1{top:51%}.friend-2{top:70%}.friend-4{top:19%}.friend-5{top:72%}.desk .pencils{left:7%;right:13%;height:14%}}
+@media(orientation:landscape) and (max-height:550px){.desk .paper{left:23%;width:54%;top:21%;height:55%}.drawing-immersive .desk .tool-dock{right:13%;top:24%!important}.desk .history{left:15%;top:25%!important}.desk-friend{width:12%;height:25%}.friend-1{top:31%}.friend-2{top:61%}.friend-4{top:20%}.friend-5{top:62%}.desk .pencils{height:15%!important}}
+.desk-friend{height:auto!important;aspect-ratio:1;width:min(13%,22vh);max-width:150px}

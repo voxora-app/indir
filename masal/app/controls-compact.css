@@ -1,0 +1,20 @@
+/* The six orchard destinations always come first; active game tools follow. */
+html body #bottom-controls[open]{width:min(800px,calc(100vw - 16px));border-radius:20px!important;padding:11px!important}
+#bottom-controls .controls-help{display:none}
+#bottom-controls .control-group{margin-bottom:12px}
+#bottom-controls .control-group>h3{font:750 11px Nunito,ui-rounded,system-ui,sans-serif;letter-spacing:.03em;margin-bottom:7px;color:var(--ui-muted)}
+#bottom-controls .control-cells{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#bottom-controls [data-control-group=sections] .control-cells{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+html body #bottom-controls .control-cells button{min-height:68px!important;padding:7px 5px!important;gap:4px!important;border-radius:13px!important;box-shadow:inset 0 1px #fff6,0 3px 0 var(--key-shadow),0 5px 8px #0002!important}
+#bottom-controls .control-copy strong{font-family:Nunito,ui-rounded,'Trebuchet MS',system-ui,sans-serif!important;font-weight:750!important;font-size:calc(11px * var(--ui-scale,1))!important;letter-spacing:.015em;line-height:1.25}
+#bottom-controls .control-cells .control-picture{width:29px!important;height:29px!important;border-radius:9px}
+#bottom-controls .control-photo{width:50px;height:32px;border-radius:9px}
+#bottom-controls .control-copy small{font-size:10px!important}
+#bottom-controls [role=tab]{font-size:12px!important;min-height:40px!important}
+#bottom-controls .controls-scroll span{font-size:10px}
+html[data-button-look] body #bottom-controls .control-cells button:is(:active,.button-feedback){transform:translateY(3px)!important;box-shadow:inset 0 2px 4px #0003,0 0 0 var(--key-shadow)!important}
+html.large-targets body #bottom-controls .control-cells button{min-height:95px!important}
+@media(max-width:600px){#bottom-controls [data-control-group=sections] .control-cells{grid-template-columns:repeat(3,minmax(0,1fr))!important}#bottom-controls .control-cells{grid-template-columns:repeat(4,minmax(0,1fr))}#bottom-controls .control-copy strong{font-size:calc(10.5px * var(--ui-scale,1))!important}}
+@media(orientation:landscape) and (max-height:550px){html body #bottom-controls .control-cells button{min-height:58px!important;padding:5px!important}#bottom-controls .control-cells .control-picture{width:25px!important;height:25px!important}#bottom-controls .control-photo{width:45px;height:27px}#bottom-controls .control-group{margin-bottom:10px}#bottom-controls .control-copy strong{font-size:10.5px!important}}
+/* Keep the new music game's bottom bar inside the viewport. */
+html[data-display-theme] body.game-immersive #mb-studio:has(iframe[data-collection="magic-music"]){margin:0!important}

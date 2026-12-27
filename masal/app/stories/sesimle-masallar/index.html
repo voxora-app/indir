@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Masal Bahçesi · 7’den 70’e</title>
+
+
+<style>
+:root{--bg:#efe6d2;--card:#f7f0e0;--ink:#2a2338;--mute:#6d6379;--gold:#a8741a;--accent:#5b3a5e;--teal:#2f6f73;--line:#d9ccb0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14172b;--card:#1d2140;--ink:#efe6d2;--mute:#a59fbd;--gold:#e9c46a;--accent:#c9a3d6;--teal:#7ec4c1;--line:#2e3358;color-scheme:dark}}
+:root[data-theme="sleep"]{--bg:#0c0a10;--card:#16121a;--ink:#d9b98a;--mute:#8a7660;--gold:#c98f3a;--accent:#b08a6a;--teal:#8a7660;--line:#241d26;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Literata",Georgia,serif;line-height:1.75;font-size:1.08rem;transition:background .8s,color .8s}
+main{max-width:34rem;margin:0 auto;padding:1.2rem 1.2rem 5rem}
+header{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:1.4rem}
+h1{font-size:1.05rem;font-weight:600;margin:0;color:var(--mute)}
+.tools{display:flex;gap:.5rem}
+button,.btn{font:inherit;font-size:.9rem;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:2rem;padding:.4rem .9rem;cursor:pointer;display:inline-block}
+button:hover,.btn:hover{border-color:var(--gold)}
+button:focus-visible,.w:focus-visible,.btn:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+button:disabled{opacity:.35;cursor:default}
+.moon{display:flex;gap:.45rem;margin-bottom:1.6rem}
+.moon i{width:.7rem;height:.7rem;border-radius:50%;border:1.5px solid var(--gold);transition:.5s}
+.moon i.on{background:var(--gold)}
+h2{font-size:2.1rem;line-height:1.2;font-weight:600;margin:0 0 1.2rem;letter-spacing:-.01em}
+h3{font-size:1.4rem;margin:0 0 .2rem}
+.scene p{margin:0 0 1.1rem}
+.w{border-bottom:1.5px dotted var(--gold);cursor:help}
+.gloss{min-height:1.6rem;font-size:.92rem;font-style:italic;color:var(--teal);margin:-.3rem 0 1rem}
+.adult{background:var(--card);border-left:3px solid var(--accent);border-radius:.3rem;padding:.9rem 1.1rem;margin:1.4rem 0;font-size:.98rem}
+.adult b{color:var(--accent)}
+.choices{display:grid;gap:.6rem;margin:1.4rem 0}
+.choices button{text-align:left;border-radius:.6rem;padding:.8rem 1rem;background:var(--card)}
+.result{margin-top:.8rem;padding:1rem 1.1rem;background:var(--card);border-radius:.6rem;border:1px solid var(--line)}
+.rec{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.92rem;color:var(--mute)}
+.rec input{position:absolute;opacity:0;width:1px;height:1px}
+.nav{display:flex;justify-content:space-between;margin-top:2.2rem}
+.nav button{padding:.55rem 1.3rem}
+.lib{display:grid;gap:.8rem}
+.lib button{text-align:left;border-radius:.8rem;padding:1rem 1.1rem;background:var(--card);line-height:1.45}
+.lib span{display:block;color:var(--mute);font-size:.88rem;margin-top:.2rem}
+.lead{color:var(--mute);margin:0 0 1.4rem}
+.end{text-align:center;color:var(--mute);margin-top:2rem}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+:root,:root[data-theme="sleep"]{--bg:var(--host-bg,#071325)!important;--card:var(--host-panel,#14283f)!important;--ink:var(--host-text,#eaf7ff)!important;--mute:var(--host-muted,#bbd5ec)!important;--gold:var(--host-edge,#8acded)!important;--accent:var(--host-edge,#8acded)!important;--teal:var(--host-muted,#bbd5ec)!important;--line:var(--host-edge,#8acded)!important}
+main{max-width:820px;padding:22px clamp(16px,4vw,40px) 40px}button,.btn{min-height:44px;touch-action:manipulation}.lib button{border-radius:18px;box-shadow:0 4px 0 #0002}.lib button:hover{transform:translateY(-1px)}audio{width:100%;max-width:100%}.rec{padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.rec .btn{background:var(--gold);color:var(--bg);font-weight:700}html[data-theme=sleep] body{filter:brightness(.65)}
+@media(orientation:landscape) and (max-height:500px){main{padding-top:12px}header{margin-bottom:14px}h2{font-size:1.7rem}}
+</style><script>
+(()=>{let volume=0.8;addEventListener('message',e=>{if(e.source!==parent)return;const x=e.data||{};if(x.type==='masal-display-theme'&&x.tokens){const map={bg:'bg',panel:'panel',text:'text',muted:'muted',edge:'edge'};for(const [a,b] of Object.entries(map)){const value=String(x.tokens[b]||'');if(/^(#[a-f0-9]{3,8}|rgba?\([\d.,%\s]+\))$/i.test(value))document.documentElement.style.setProperty('--host-'+a,value);}document.documentElement.style.colorScheme=['garden','light','kids','adventure','wood'].includes(x.theme)?'light':'dark';}if(x.type==='masal-audio-control'){volume=Math.max(0,Math.min(1,Number(x.volume)||0));document.querySelectorAll('audio').forEach(a=>{a.volume=volume;if(x.action==='stop')a.pause();});}});document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO'){e.target.volume=volume;document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause();});}},true);addEventListener('pagehide',()=>{document.querySelectorAll('audio').forEach(a=>a.pause());if(typeof recs!=='undefined')Object.values(recs).forEach(url=>URL.revokeObjectURL(url));});addEventListener('DOMContentLoaded',()=>parent.postMessage({type:'masal-voice-ready'},'*'));})();
+</script><style>.rec{position:sticky;bottom:8px;z-index:4;box-shadow:0 8px 30px #0004;gap:10px}.record-heading{width:100%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}.record-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rec small{display:block;width:100%;font:12px/1.45 system-ui;color:var(--mute)}.rec [data-record-start]{background:var(--gold);color:var(--bg);font-weight:800}.rec [data-record-stop]{background:#a62242;color:white;font-weight:800}.rec audio{max-height:45px}.rec.recording{border:2px solid #f16b87}.rec.recording [data-record-status]:before{content:'● ';color:#ed446b}.rec .file-alternative{font-size:12px}.recording [data-record-time]{font-variant-numeric:tabular-nums;font-weight:800}.nav{position:relative;z-index:5}@media(max-height:500px){.rec{position:relative;bottom:auto}.record-heading{display:block}.record-heading strong{margin-right:15px}}</style></head>
+<body>
+<main>
+<header>
+  <h1 id="home" style="cursor:pointer">Masal Bahçesi</h1>
+  <div class="tools">
+    <button id="layer" aria-pressed="false">Büyüklere not</button>
+    <button id="sleep" aria-pressed="false">Uyku modu</button>
+  </div>
+</header>
+<div class="moon" id="moon"></div>
+<div id="stage" class="scene"></div>
+<div class="gloss" id="gloss"></div>
+<div class="nav" id="nav" hidden>
+  <button id="prev">Önceki</button>
+  <button id="next">Sonraki sahne</button>
+</div>
+</main>
+<script>
+var S=[
+{n:'Keloğlan ve Ay Işığı',d:'Dinlemeyi bilen kazanır',sc:[
+ {t:'Saray kapısında',p:['Keloğlan, yıldızların altında yürüyüp sarayın kapısına vardı. Kral, üç zorlu [[sınav|Sınav: Bilgiyi ve aklı ölçen görev.]] ilan etmişti.','Başkaları kılıçlarını parlatırken Keloğlan annesinin [[öğüdünü|Öğüt: Tecrübeli birinin iyi tavsiyesi.]] hatırladı: “Önce iyi dinle, sonra düşün.”'],a:'Herkes kendini kanıtlamaya hazırlanırken Keloğlan dinliyor. Son zamanlarda bir işe, tam anlamadan koyulduğunuz oldu mu?'},
+ {t:'Kralın sınavı',p:['Kral, “İki kapı var,” dedi. “Birinin ardında altın dolu bir kese, ötekinde tek bir soru: <i>Gerçeği söylemek zor olsa da söyler misin?</i>”','Keloğlan cebindeki küçük aynaya baktı. Aynada kendi yüzünden başka bir şey yoktu.'],a:'Gerçeğin bedeli sizin için ne zaman altından ağır oldu? Aşağıda sizin seçiminiz.',c:{q:'Hangi kapıyı açardın?',o:[['Altın keseyi alırım.','Kral gülümsedi: “Bir kese altın bir yılda biter. Doğruyu söyleyen birine ise hep ihtiyaç vardır.” Yine de ikinci sınava hakkın var.'],['Soruyu seçerim.','Sesin titredi ama durmadın. Kral başını salladı: “Korkarak da olsa doğruyu seçen, korkusuzdan cesurdur.”']]}},
+ {t:'Ay ışığı',p:['Gece bastırınca Keloğlan aynayı pencereye tuttu. Ay ışığı sekip karanlık koridoru aydınlattı ve en eski kapıyı gösterdi.','Orada yıllar önce kaybolmuş bir anahtar parlıyordu. Keloğlan onu kralın avucuna bıraktı ve gülümsedi.'],a:'Keloğlan ödül istemiyor. İhtiyaç duyulanı sessizce vermek bazen en iyi cevaptır. Bugün kime karşılıksız bir şey verebilirsiniz?'}]},
+{n:'Hoca ve Göle Mayası',d:'Nasreddin Hoca · umut ve sabır',sc:[
+ {t:'Hoca’nın tuhaf fikri',p:['Nasreddin Hoca bir gün eline bir kâse yoğurt alıp Akşehir Gölü’nün kıyısına gitti. “Bu göl yoğurt olursa köye yetecek kadar yoğurdumuz olur,” dedi.','Kâsedeki bir kaşık [[mayayı|Maya: Sütü yoğurda çeviren ve hamuru kabartan şey.]] göle kattı ve bekledi.'],a:'Küçük bir sebep ile büyük bir sonucu bağlamak: girişimcilik de, hayal kurmak da böyle başlar.'},
+ {t:'Komşular güldü',p:['Komşular dönüp baktı. “Hoca, göl yoğurt mu olurmuş?” diye güldüler.','Hoca omuz silkti. “Tutarsa, tutarsa! Bir de tutmazsa, bir şey kaybetmedim ki. Yalnız bir kaşık yoğurt.”'],a:'Gülünme korkusu, kaç denemeyi engelledi? Hoca’nın cevabında asıl ders: kaybedeceğiniz şeyi bilirseniz denemek kolaylaşır.',c:{q:'Sen mayayı çalar mıydın?',o:[['Çalardım.','Belki göl yoğurt olmaz. Ama sen göle bakarken köy seni konuşur, sen de bir şey denemiş olursun. Hoca da bunu isterdi.'],['Çalmazdım.','Haklısın, göl koskocaman. Ama Hoca’ya göre mesele gölde değil, bir kaşığı göze almakta. Belki küçük bir göl seçersin.']]}},
+ {t:'Akşam',p:['Güneş batarken Hoca eve döndü. Karısı sordu: “Yoğurt oldu mu?”','“Yoğurt olmadı,” dedi Hoca, “ama bugün güzel bir gün geçirdim. Denemek, beklemekten de güzelmiş.”'],a:'Sonuç tutmasa da deneyin yarattığı huzur var. Bu hafta içinde göle atacağınız bir kaşık nedir?'}]},
+{n:'Altın Elma Bahçesi',d:'Üç kardeş ve paylaşmak',sc:[
+ {t:'Üç kardeş',p:['Dağın eteğinde üç kardeş yaşardı. Büyüğü hesaplıydı, ortancası korkaktı, küçüğü ise herkesle şakalaşırdı.','Bir sabah bahçelerinde altın bir elma ağacı bitti. Dalında yalnızca üç elma vardı ve her biri güneş gibi parlıyordu.'],a:'Ani bir bolluk, aile içinde en çok hangi duyguyu tetikler? Pay etmek miras kadar eski bir hikâyedir.'},
+ {t:'Elmalar kime?',p:['Büyük kardeş, “Üçünü de saklayalım, kıtlıkta lazım olur,” dedi. Ortanca, “Komşular görürse kıskanır,” diye korktu.','Küçük kardeş ağacın altına oturup bir elmayı iki parçaya böldü. Yarısını yoldan geçen yaşlı kadına uzattı.'],a:'Üç kardeş üç tavrı temsil ediyor: biriktirmek, saklanmak, paylaşmak. Hangisi sizde baskın?'},
+ {t:'Ağaç ne yaptı?',p:['Yaşlı kadın elmanın yarısını yedi ve bir şey söylemeden gitti. Sabah olunca ağacın dalları üç değil, otuz elmayla doluydu.','Meğer o ağaç yalnızca paylaşan kapıya meyve verirmiş. Köy bir yıl boyunca altın elma yedi.'],a:'Bazı şeyler dağıtıldıkça çoğalır: bilgi, sevgi, emek. Sizin için paylaştıkça artan şey nedir?'}]},
+{n:'Taş Çorbası',d:'Küçük bir fikir, koca bir sofra',sc:[
+ {t:'Aç yolcu',p:['Bir kış akşamı yorgun bir yolcu köye girdi. Kapıları çaldı, ama kimse ona yemek vermedi. “Kıtlık var,” dediler.','Yolcu meydana gidip kocaman bir kazan kurdu, içine su ve bir taş koydu. “Taş çorbası yapacağım,” dedi.'],a:'Doğrudan istemek bazen reddedilir. Bir fikrin içine başkalarını dahil etmek ise kapıları açar.'},
+ {t:'Merak',p:['Köylüler toplandı. “Taştan çorba mı olurmuş?” diye sordular. “Olur,” dedi yolcu, “ama biraz [[tuz|Tuz: Yemeğe tat veren beyaz mineral.]] eksik.”','Biri tuz getirdi. Sonra bir havuç, bir patates, bir avuç mercimek derken kazan bir şölene döndü.'],a:'Herkes küçük bir şey getirince büyük bir şey oluyor. Siz son hangi ortak işe küçük bir şey kattınız?',c:{q:'Sen kazana ne getirirdin?',o:[['Bir avuç mercimek.','Mercimek kazana karıştı. Herkesin elinde bir şey var; senin avucun da boş kalmadı. Sofraya hoş geldin.'],['Sadece tuz.','Tuz bile kazanın tadını değiştirir. Küçük görünen katkı bazen en çok belli olandır.']]}},
+ {t:'Ortak sofra',p:['O gece bütün köy meydanda oturdu. Yolcu çorbayı herkese paylaştırdı, en sonda taşı kazandan çıkarıp cebine koydu.','“Bir sonraki köyde de lazım olur,” dedi ve yürüdü.'],a:'Taş hiçbir şey yapmadı; yapan, onun etrafında toplanan insanlardı. Bir toplulukta “taş” rolünü siz mi oynuyorsunuz?'}]},
+{n:'Fener Bekçisi',d:'Büyükler için, sakin bir masal',sc:[
+ {t:'Denizin kıyısı',p:['Eski bir fener vardı, bir dağın ucunda. İçinde yaşlı bekçi Hasan her akşam ışığı yakardı. Yıllardır tek bir gemi bile uğramamıştı.','Gençler gelip sordu: “Amca, kimse gelmiyorsa ışığı neden yakıyorsun?”'],a:'Karşılığı görünmeyen emek: bakım, sabır, düzenli rutin. Sizin “fener” göreviniz ne?'},
+ {t:'Hasan’ın cevabı',p:['Hasan gülümsedi. “Işık yakmak bir geminin gelmesi için değil, gelirse hazır olmak için.”','Gençler anlamadan döndü. Hasan her akşam gibi kibriti çaktı.'],a:'Hazır olmak, sonuçtan bağımsız bir güç. Henüz gelmemiş bir fırsat için bugün neyi yakıyorsunuz?'},
+ {t:'Fırtına gecesi',p:['Bir kış gecesi dev bir fırtına koptu. Denizin ortasında küçük bir balıkçı teknesi yolunu şaşırmıştı.','Karanlıkta tek bir ışık parladı. Tekne kıyıya, fenerin ışığına doğru döndü ve sağ salim limana vardı.'],a:'Yıllarca görünmeyen emek bir gece birinin hayatını kurtarabilir. Sizin yaktığınız ışık kimin yolunu aydınlatıyor olabilir?'}]}
+];
+var cur=-1,i=0,showAdult=false,recs={};
+var stage=document.getElementById('stage'),moon=document.getElementById('moon'),gloss=document.getElementById('gloss'),nav=document.getElementById('nav');
+function fx(t){return t.replace(/\[\[(.+?)\|(.+?)\]\]/g,function(_,a,b){return '<span class="w" tabindex="0" data-d="'+b+'">'+a+'</span>'})}
+function lib(){
+  cur=-1;nav.hidden=true;moon.innerHTML='';gloss.textContent='';
+  var h='<h2>Bir masal seç</h2><p class="lead">Çocuklar için masal, büyükler için bir düşünme payı.</p><div class="lib">';
+  S.forEach(function(s,k){h+='<button data-s="'+k+'">'+s.n+'<span>'+s.d+' · '+s.sc.length+' sahne</span></button>'});
+  stage.innerHTML=h+'</div>';
+}
+function render(){
+  var s=S[cur].sc[i],key=cur+'-'+i,h='<h2>'+s.t+'</h2>';
+  s.p.forEach(function(x){h+='<p>'+fx(x)+'</p>'});
+  if(s.c){h+='<div class="choices" role="group"><p style="margin:0"><b>'+s.c.q+'</b></p>';s.c.o.forEach(function(o,k){h+='<button data-k="'+k+'">'+o[0]+'</button>'});h+='</div><div id="res"></div>'}
+  h+='<div class="adult" id="adult" '+(showAdult?'':'hidden')+'><b>Büyüklere not.</b> '+s.a+'</div>';
+  h+='<section class="rec" aria-label="Ses kayıt stüdyosu"><div class="record-heading"><strong>Sesimle oku</strong><span data-record-status role="status">Metin ekranda kalır. Kaydı başlatıp okuyabilirsin.</span></div><div class="record-actions"><button type="button" data-record-start>🎙 Kaydı başlat</button><button type="button" data-record-stop hidden>■ Kaydı bitir</button><output data-record-time aria-live="off"></output></div><label class="btn file-alternative"><input type="file" accept="audio/*" id="recin">Hazır ses dosyası ekle</label>'+(recs[key]?'<audio controls src="'+recs[key]+'" aria-label="Bu sahnenin ses kaydı"></audio><a class="btn" href="'+recs[key]+'" download="masalim-'+key+'.'+(window.MasalRecordExtensions?.[key]||'webm')+'">↓ Kaydı indir</a>':'')+'<small>Metni okurken bu sayfada kalırsın. Kayıt sırasında diğer sesler durur. Kayıtlar yalnızca bu açık oturumda tutulur; saklamak için indir.</small></section>';
+  stage.innerHTML=h;nav.hidden=false;gloss.textContent='';
+  moon.innerHTML=S[cur].sc.map(function(_,k){return '<i class="'+(k<=i?'on':'')+'"></i>'}).join('');
+  document.getElementById('prev').disabled=i===0;
+  document.getElementById('next').textContent=i===S[cur].sc.length-1?'Masalı bitir':'Sonraki sahne';
+  window.scrollTo(0,0);window.MasalRecorderUI?.refresh();
+}
+function done(){
+  nav.hidden=true;moon.innerHTML='';gloss.textContent='';
+  stage.innerHTML='<h2>Masal bitti</h2><p>Ay yükseldi, kapı kapandı. İyi geceler.</p><p><button id="again">Başka masal seç</button></p>';
+}
+document.getElementById('prev').onclick=function(){if(i>0){i--;render()}};
+document.getElementById('next').onclick=function(){if(i<S[cur].sc.length-1){i++;render()}else done()};
+document.getElementById('home').onclick=lib;
+stage.addEventListener('click',function(e){
+  var t=e.target;
+  var b=t.closest('[data-s]');if(b){cur=+b.dataset.s;i=0;render();return}
+  if(t.id==='again'){lib();return}
+  var w=t.closest('.w');if(w){gloss.textContent=w.dataset.d;return}
+  var c=t.closest('.choices button');
+  if(c){document.getElementById('res').innerHTML='<div class="result">'+S[cur].sc[i].c.o[+c.dataset.k][1]+'</div>'}
+});
+stage.addEventListener('keydown',function(e){var w=e.target.closest&&e.target.closest('.w');if(w&&(e.key==='Enter'||e.key===' ')){e.preventDefault();gloss.textContent=w.dataset.d}});
+stage.addEventListener('change',function(e){
+  if(e.target.id==='recin'&&e.target.files[0]){var key=cur+'-'+i;const type=e.target.files[0].type;window.MasalRecordExtensions[key]=type.includes('mp4')?'m4a':type.includes('mpeg')?'mp3':type.includes('wav')?'wav':type.includes('ogg')?'ogg':'webm';if(recs[key])URL.revokeObjectURL(recs[key]);recs[key]=URL.createObjectURL(e.target.files[0]);render()}
+});
+document.getElementById('layer').onclick=function(){
+  showAdult=!showAdult;this.setAttribute('aria-pressed',showAdult);
+  var a=document.getElementById('adult');if(a)a.hidden=!showAdult;
+};
+var sb=document.getElementById('sleep');
+sb.onclick=function(){
+  var on=sb.getAttribute('aria-pressed')!=='true';sb.setAttribute('aria-pressed',on);
+  if(on)document.documentElement.setAttribute('data-theme','sleep');else document.documentElement.removeAttribute('data-theme');
+};
+lib();
+</script>
+<script src="../../voice-recorder-ui.js?v=44"></script></body>
+</html>

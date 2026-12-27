@@ -1,0 +1,40 @@
+
+html body #controls-trigger{width:auto!important;height:46px!important;min-height:46px!important;gap:8px;padding:8px 13px!important;color:var(--ui-text,#fff)!important;background:var(--ui-button,#234765)!important;font:800 14px system-ui,sans-serif!important;border:1px solid var(--ui-edge,#8acded)!important;border-radius:14px!important}
+html body #controls-trigger span{display:inline!important}html body #controls-trigger .ui-icon{width:22px;height:22px}
+html body #bottom-controls[open]{display:flex!important;flex-direction:column;inset:8px 8px auto!important;box-sizing:border-box;width:min(900px,calc(100vw - 16px));height:auto!important;max-height:calc(100dvh - 16px)!important;margin:auto!important;padding:14px!important;overflow:hidden!important;border-radius:22px!important;font-family:system-ui,sans-serif;background:var(--ui-panel,#14283f)!important;color:var(--ui-text,#eaf7ff)!important}
+#bottom-controls>header{flex:none;gap:8px!important;margin:0 0 8px!important;min-height:46px}
+#bottom-controls [role=tablist]{gap:4px;padding:3px;border-radius:14px;min-width:0}
+#bottom-controls [role=tab]{display:flex!important;gap:7px;width:auto!important;min-width:0!important;min-height:44px!important;padding:8px 13px!important;font:800 14px system-ui!important;border-radius:11px!important;color:var(--ui-text)!important}
+#bottom-controls [role=tab] svg{width:21px;height:21px}#bottom-controls [role=tab] span{display:inline!important;white-space:normal}
+#bottom-controls>header [data-close-controls]{display:flex;gap:5px;align-items:center;justify-content:center;width:auto!important;max-width:none!important;padding:8px 11px!important;border-radius:12px;font:700 13px system-ui}
+#bottom-controls [data-close-controls] svg{width:18px;height:18px}
+#bottom-controls .controls-help{flex:none;font-size:13px;color:var(--ui-muted);line-height:1.45;margin:0 3px 10px}
+#bottom-controls .controls-grid,#bottom-controls .control-settings-pane{flex:1 1 auto;min-height:0!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;touch-action:pan-y;scrollbar-gutter:stable;-webkit-overflow-scrolling:touch;padding:3px 6px 10px!important;scroll-padding:8px;scroll-behavior:smooth}
+#bottom-controls .controls-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;align-content:start}
+#bottom-controls .controls-grid button{display:flex!important;align-items:center;justify-content:flex-start;text-align:left;gap:10px!important;min-height:82px!important;padding:12px!important;border-radius:15px!important;color:var(--ui-text)!important;background:var(--ui-button)!important;border:1px solid var(--ui-edge);box-shadow:0 3px 0 #0002!important;font-family:inherit}
+#bottom-controls .controls-grid .control-picture{flex:none;width:38px!important;height:38px!important;filter:none}
+#bottom-controls .control-copy{display:flex!important;flex-direction:column;gap:4px;min-width:0}
+#bottom-controls .control-copy strong{font-size:15px;line-height:1.3;color:inherit;letter-spacing:normal}
+#bottom-controls .control-copy small{font-size:12px;line-height:1.4;color:var(--ui-muted);letter-spacing:normal}
+#bottom-controls .controls-scroll{flex:none;display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--ui-edge);padding-top:10px;margin-top:5px}
+#bottom-controls .controls-scroll button{min-height:44px;border:1px solid var(--ui-edge);border-radius:12px;background:var(--ui-button);color:var(--ui-text);padding:8px 15px;font:700 14px system-ui;cursor:pointer}
+#bottom-controls .controls-scroll span{font-size:12px;color:var(--ui-muted);text-align:center}
+#bottom-controls .embedded-settings[open]{overflow:visible!important;max-height:none!important;position:static!important}
+#bottom-controls .embedded-settings .theme-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+#bottom-controls .embedded-settings .theme-options button{min-height:85px}
+#bottom-controls .embedded-settings .theme-options .reference-preview{height:42px}
+#bottom-controls .embedded-settings fieldset{min-width:0;max-width:100%;box-sizing:border-box}
+#bottom-controls .embedded-settings .size-options,#bottom-controls .sleep-timer-controls{display:flex;flex-wrap:wrap;gap:8px}
+#bottom-controls .embedded-settings input,#bottom-controls .embedded-settings select{max-width:100%;box-sizing:border-box}
+#bottom-controls [data-bottom-action=pageup] .control-picture{transform:rotate(90deg)}#bottom-controls [data-bottom-action=pagedown] .control-picture{transform:rotate(-90deg)}
+/* A fixed menu must scroll independently when cards outgrow a short landscape viewport. */
+html[data-display-theme] body #cosmic-menu{overflow-y:auto!important;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-padding:65px 10px 20px}
+html[data-display-theme] body #cosmic-menu .cosmic-shell{height:auto!important;min-height:100%;overflow:visible!important;box-sizing:border-box}
+html[data-display-theme] body #cosmic-menu .category-grid{flex:none!important;min-height:0;overflow:visible!important;grid-auto-rows:auto!important}
+html[data-display-theme] body #cosmic-menu .category-tile{min-height:180px}
+html[data-display-theme] body #cosmic-menu .category-picture{min-height:95px}
+.family-text-reader .family-story-cover{display:block;width:min(100%,560px);height:auto;max-height:66dvh;object-fit:contain;border-radius:18px;margin:10px auto 24px}
+@media(max-width:680px){#bottom-controls .controls-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#bottom-controls .controls-grid button{padding:9px!important;gap:8px!important}#bottom-controls .control-copy strong{font-size:14px}#bottom-controls .control-copy small{font-size:11px}}
+@media(max-width:380px){#bottom-controls .controls-grid{grid-template-columns:1fr!important}#bottom-controls .controls-scroll span{display:none}#bottom-controls [role=tab]{padding:7px!important;font-size:12px!important}}
+@media(orientation:landscape) and (max-height:550px){html body #bottom-controls[open]{height:calc(100dvh - 16px)!important;padding:9px!important}#bottom-controls .controls-help{display:none}#bottom-controls>header{margin-bottom:5px!important}#bottom-controls .controls-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}#bottom-controls .controls-grid button{min-height:70px!important;padding:8px!important}#bottom-controls .controls-scroll{padding-top:5px;margin-top:3px}#bottom-controls .control-copy strong{font-size:13px}#bottom-controls .control-copy small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#bottom-controls *{scroll-behavior:auto!important}}

@@ -1,0 +1,20 @@
+(()=>{
+let enabled=false;try{enabled=localStorage.getItem('masal-game-sound')==='true';}catch{}
+const factor=()=>enabled&&!document.body.classList.contains('game-library-open')&&!document.body.classList.contains('cosmic-open')?1:0;
+const control=document.createElement('button');control.type='button';control.className='game-audio-switch';control.setAttribute('aria-label','Oyun sesini aç veya kapat');document.body.append(control);
+function broadcast(action='volume'){const volume=(window.MasalAudio?.volume??.8)*factor();document.querySelectorAll('iframe.game-frame').forEach(f=>f.contentWindow?.postMessage({type:'masal-audio-control',action,volume},'*'));}
+function refresh(){
+ const text=enabled?'Oyun sesi: Açık':'Oyun sesi: Kapalı';
+ if(control.dataset.state!==String(enabled)){control.dataset.state=String(enabled);control.innerHTML=window.MasalIcons.svg(enabled?'volume':'volumeOff')+'<span>'+text+'</span>';control.setAttribute('aria-pressed',String(enabled));}
+ const check=document.querySelector('[data-game-sound-setting]');if(check)check.checked=enabled;
+}
+function set(value){enabled=!!value;try{localStorage.setItem('masal-game-sound',String(enabled));}catch{}refresh();broadcast(enabled?'enable':'volume');}
+function settings(){const modal=document.querySelector('.display-settings');if(!modal||modal.querySelector('.game-sound-settings'))return;const section=document.createElement('section');section.className='game-sound-settings';section.innerHTML='<h3>Oyun sesi</h3><label class="settings-toggle"><span><strong>Oyun seslerini aç</strong><small>Ninniden bağımsızdır. Ninni açılınca oyun sesi kapanır.</small></span><input type="checkbox" data-game-sound-setting></label>';modal.querySelector('footer')?.before(section);section.querySelector('input').onchange=e=>set(e.target.checked);refresh();}
+control.onclick=()=>set(!enabled);
+document.addEventListener('play',e=>{if(e.target.id==='lullabyPlayer'){e.target.pause();return;}if(e.target.classList?.contains('lullaby-audio')){document.getElementById('lullabyPlayer')?.pause();set(false);}},true);
+window.addEventListener('message',e=>{const frame=[...document.querySelectorAll('iframe.game-frame')].find(f=>f.contentWindow===e.source);if(!frame)return;if(e.data?.type==='masal-game-audio-request')set(!!e.data.enabled);if(e.data?.type==='masal-game-full-request')window.MasalLullaby?.fullscreen();if(frame.dataset.collection==='reef-fish'){if(e.data?.type==='masal-game-screen-ready'){let value={};try{value=JSON.parse(localStorage.getItem('mercan-koyu-v1')||'{}');}catch{}e.source.postMessage({type:'masal-fish-state',value},'*');}if(e.data?.type==='masal-fish-save'){const v=e.data.value||{},value={gems:Math.max(0,Math.min(1e9,Number(v.gems)||0)),decor:Array.isArray(v.decor)?v.decor.slice(0,24):[]};try{localStorage.setItem('mercan-koyu-v1',JSON.stringify(value));}catch{}}}});
+let queued=false;new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;settings();refresh();broadcast();});}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+window.MasalGameAudio={get enabled(){return enabled},get factor(){return factor()},set,broadcast};
+const oldMusic=document.getElementById('music');if(oldMusic)oldMusic.onclick=()=>{const n=window.MasalLullaby;if(n)n.playing?n.pause():n.play();};refresh();settings();broadcast();
+})();
+window.addEventListener('message',e=>{const f=[...document.querySelectorAll('iframe.game-frame')].find(f=>f.contentWindow===e.source&&f.dataset.collection==='number-army');if(!f)return;const d=e.data||{};if(d.type==='masal-game-screen-ready'){let value=null;try{value=JSON.parse(localStorage.getItem('sayi-ordusu-v1')||'null')}catch{}e.source.postMessage({type:'masal-number-state',value},'*');}if(d.type==='masal-number-save'){const v=d.value||{};const value={level:Math.max(1,Math.min(100000,Number(v.level)||1)),coins:Math.max(0,Math.min(1e9,Number(v.coins)||0)),hero:['hoca','keloglan','pamuk','ozan'].includes(v.hero)?v.hero:'hoca'};try{localStorage.setItem('sayi-ordusu-v1',JSON.stringify(value))}catch{}}});

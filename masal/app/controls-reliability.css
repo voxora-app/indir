@@ -1,0 +1,6 @@
+.controls-fallback-backdrop[hidden]{display:none!important}.controls-fallback-backdrop{position:fixed;inset:0;z-index:2147483001;background:#111b3277;backdrop-filter:blur(3px)}
+#bottom-controls.controls-fallback[open]{z-index:2147483002!important;position:fixed!important;display:block!important;inset:auto 0 8px!important;margin:0 auto!important}
+.controls-fallback-open{overflow:hidden!important}
+#bottom-controls .controls-grid button:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
+#bottom-controls [role="tab"]:focus-visible{outline:3px solid var(--ui-text);outline-offset:3px}
+#controls-trigger>.control-picture{width:43px;height:43px}

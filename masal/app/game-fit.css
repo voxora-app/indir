@@ -1,0 +1,27 @@
+/* Start screens use the available landscape space; gameplay canvases keep their own coordinates. */
+html,body,#app{min-height:0!important}
+.veil,#veil{padding:8px!important;overflow:auto!important;overscroll-behavior:contain;align-items:start!important;justify-items:center!important}
+.veil>.card,#veil>.card{max-height:none!important;min-height:0!important;margin:0!important;flex-shrink:0;transform-origin:center top}
+#win-modal{overflow:auto!important;overscroll-behavior:contain}
+@media(orientation:landscape) and (max-height:600px){
+.veil>.card,#veil>.card{width:min(700px,calc(100vw - 24px))!important;max-width:none!important;padding:12px 18px!important;border-radius:20px!important}
+.veil>.card:has(>#options),#veil>.card:has(>#options),.veil>.card:has(>#setup){display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;align-items:center}
+.veil>.card>.tag,#veil>.card>.tag,.veil>.card>.eyebrow,#veil>.card>.eyebrow{grid-column:1;font-size:9px!important;letter-spacing:1.5px!important}
+.veil>.card>h1,#veil>.card>h1{grid-column:1;font-size:clamp(24px,4.5vw,34px)!important;margin:3px 0!important;line-height:1.03!important}
+.veil>.card>p,#veil>.card>p{font-size:11px!important;line-height:1.4!important;margin:3px 0!important}
+.veil>.card>#options,#veil>.card>#options,.veil>.card>#setup{grid-column:2;grid-row:1/span 3;min-width:0}
+.veil>.card>#options.options,#veil>.card>#options.options{flex-wrap:wrap}
+.veil>.card>.play,#veil>.card>.play{grid-column:1/-1;min-height:42px;padding:9px!important;margin:5px 0 0!important;font-size:14px!important;align-self:end}
+.veil>.card>.legend,#veil>.card>.legend,.veil>.card>.hint,#veil>.card>.hint{grid-column:1/-1;margin:3px 0!important;font-size:10px!important}
+.veil>.card>.hero{display:none!important}.veil .row{margin-top:0!important}.veil .row button{padding:8px 5px!important;font-size:11px!important;min-height:40px}
+.veil .choices{margin-top:0!important}.veil .choices button{min-height:40px}.veil .settings{flex-wrap:wrap;margin-top:6px!important}.veil .upload{margin-top:6px!important;padding:7px!important}
+#shopCard .shopitems{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px}.shopitems button{min-height:72px;padding:8px!important}
+#ovStart{display:grid!important;grid-template-columns:1fr 1.15fr;align-content:center;justify-items:center;gap:8px 12px;padding:12px!important}
+#ovStart h1{grid-column:1;grid-row:1;font-size:30px!important}#ovStart>p:not(.small){grid-column:1;grid-row:2;font-size:13px!important}
+#ovStart .heroes{grid-column:2;grid-row:1/span 4;display:grid;grid-template-columns:repeat(2,1fr);gap:5px;align-self:center}
+#ovStart .hero{width:95px;padding:4px!important;min-height:0!important;font-size:10px!important;gap:2px}#ovStart .hero canvas{width:36px!important;height:45px!important}
+#ovStart #startBtn{grid-column:1;grid-row:3;font-size:21px;min-height:44px;padding:8px 28px!important}#ovStart>.small{grid-column:1;grid-row:4;font-size:11px!important}
+#ovStart[hidden]{display:none!important}.stage{max-width:none!important;width:100%!important}
+body:has(.play-space){padding:5px!important;gap:4px!important}body:has(.play-space)>header{padding:5px 9px!important;max-width:none;border-radius:12px}body:has(.play-space)>footer{padding:4px 8px!important;max-width:none;font-size:10px!important}.brand p{display:none}.brand>span{font-size:24px!important}.brand h1{font-size:17px!important}.score b{font-size:18px!important}.controls button{min-height:36px;padding:5px 9px!important}
+}
+@media(max-height:300px){#win-modal{justify-content:flex-start!important;padding:8px!important}#win-modal .celebrate{font-size:24px!important}#win-modal h2{font-size:17px!important;margin:4px!important}#win-modal p{font-size:10px!important;margin:4px!important}#win-modal button{min-height:36px;padding:5px 10px!important}}

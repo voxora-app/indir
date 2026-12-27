@@ -1,0 +1,36 @@
+
+.fantasy-edge-layer{position:fixed;inset:0;overflow:hidden;z-index:2000;pointer-events:none!important;contain:layout paint;opacity:.88}
+.fantasy-edge-layer *{pointer-events:none!important}
+.fantasy-edge-layer i{position:absolute;left:var(--x);top:var(--y);font:normal var(--size) serif;color:#ffe6a6;filter:drop-shadow(0 0 4px #dcb4ff);animation:wonder-twinkle 5s ease-in-out var(--delay) infinite alternate}
+@keyframes wonder-twinkle{from{opacity:.2;transform:translateY(5px) scale(.65)}to{opacity:1;transform:translateY(-7px) scale(1.08)}}
+.wonder-balloon{position:absolute;left:1%;bottom:-130px;width:50px;height:75px;animation:wonder-rise 38s linear infinite}
+.wonder-planet{position:absolute;right:1%;top:15%;width:54px;height:46px;animation:wonder-bob 8s ease-in-out infinite alternate}
+.wonder-friend{position:absolute;width:60px;height:60px;background-image:url("/boyama/friends-atlas.png");background-size:400% 200%;background-repeat:no-repeat;filter:drop-shadow(0 3px 5px #0002)}
+.wonder-rocket{right:1%;bottom:-80px;background-position:0% 100%;animation:wonder-rise 29s linear 10s infinite}
+.wonder-cloud{left:0%;top:6%;background-position:0% 0%;width:56px;height:56px;animation:wonder-bob 9s ease-in-out -3s infinite alternate}
+.wonder-balloon svg,.wonder-planet svg{width:100%;height:100%}
+@keyframes wonder-rise{0%,22%{transform:translate(0,0) rotate(-4deg);opacity:0}24%{opacity:1}89%{transform:translate(10px,-120vh) rotate(7deg);opacity:1}90%,100%{transform:translate(10px,-120vh);opacity:0}}
+@keyframes wonder-bob{from{transform:translateY(-5px) rotate(-5deg);opacity:.7}to{transform:translateY(10px) rotate(6deg);opacity:1}}
+.wonder-comet{position:absolute;left:-140px;top:3%;width:110px;height:3px;border-radius:50%;background:linear-gradient(90deg,transparent,#e9caff,#fff8c5);opacity:0;animation:wonder-comet 21s linear infinite}
+.wonder-comet:after{content:"";position:absolute;right:-3px;top:-2px;width:7px;height:7px;border-radius:50%;background:#fff7c9;box-shadow:0 0 9px #fff}
+.wonder-comet.second{top:7%;animation-delay:11s;width:70px;animation-duration:27s}
+@keyframes wonder-comet{0%,70%{transform:translate(0,0) rotate(7deg);opacity:0}71%{opacity:1}81%{transform:translate(125vw,8vh) rotate(7deg);opacity:1}82%,100%{transform:translate(125vw,8vh);opacity:0}}
+.wonder-airplane{position:absolute;left:-120px;top:1%;width:83px;height:34px;animation:wonder-flight 53s linear 16s infinite}.wonder-airplane img{width:100%;height:100%;object-fit:contain}
+@keyframes wonder-flight{0%,40%{transform:translateX(0);opacity:0}41%{opacity:.85}85%{transform:translateX(130vw);opacity:.85}86%,100%{transform:translateX(130vw);opacity:0}}
+.wonder-paused *,.wonder-hidden *{animation-play-state:paused!important}
+.wonders-still .fantasy-edge-layer *{animation:none!important}.wonders-still .wonder-balloon,.wonders-still .wonder-rocket,.wonders-still .wonder-airplane,.wonders-still .wonder-comet{display:none}
+@media(max-width:500px){.wonder-friend{width:38px;height:38px}.wonder-planet{width:36px;height:30px}.wonder-balloon{width:35px;height:53px}.fantasy-edge-layer i{font-size:10px}.wonder-airplane{width:60px;height:25px}.fantasy-edge-layer{opacity:.7}}
+@media(prefers-reduced-motion:reduce){.fantasy-edge-layer *{animation:none!important}.wonder-balloon,.wonder-rocket,.wonder-airplane,.wonder-comet{display:none}}
+
+/* Quiet, spaced celebrations around the play area. */
+.fantasy-edge-layer{opacity:.95}
+.wonder-firework{position:absolute;left:var(--fx);top:var(--fy);width:1px;height:1px;pointer-events:none}
+.wonder-firework b{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--col);box-shadow:0 0 7px var(--col);opacity:0;animation:wonder-firework 16s ease-out var(--fd) infinite}
+@keyframes wonder-firework{0%,68%{opacity:0;transform:translate(0,0) scale(.2)}69%{opacity:0;transform:translate(0,0) scale(.2)}72%{opacity:.95;transform:translate(calc(var(--dx)*.65),calc(var(--dy)*.65)) scale(1)}80%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 22px)) scale(.3)}81%,100%{opacity:0}}
+.wonder-star-parade{position:absolute;left:-90px;top:10%;color:#ffe5a8;font:24px serif;white-space:nowrap;text-shadow:0 0 9px #d5b5ff;animation:wonder-parade 37s linear 5s infinite;opacity:0}
+.wonder-star-parade em{font-size:15px;color:#b1f1ff;font-style:normal}.wonder-star-parade.second{top:83%;animation-delay:20s;animation-direction:reverse}
+@keyframes wonder-parade{0%,35%{opacity:0;transform:translateX(0) rotate(-5deg)}37%{opacity:.85}84%{opacity:.85;transform:translateX(130vw) rotate(10deg)}86%,100%{opacity:0;transform:translateX(130vw)}}
+.wonder-balloon{width:63px;height:95px}.wonder-rocket{width:70px;height:70px}
+@media(max-width:500px){.wonder-balloon{width:40px;height:60px}.wonder-rocket{width:44px;height:44px}.wonder-firework b{width:3px;height:3px}.wonder-firework:nth-of-type(3){display:none}.wonder-star-parade{font-size:17px}}
+.wonders-still .wonder-firework,.wonders-still .wonder-star-parade{display:none}
+@media(prefers-reduced-motion:reduce){.wonder-firework,.wonder-star-parade{display:none}}

@@ -1,0 +1,76 @@
+
+/* The orchard apples are the main navigation; no repeated category strips. */
+html[data-display-theme] body.has-lullaby-bar .quick-menu,
+html[data-display-theme] #cosmic-menu footer nav,
+html[data-display-theme] .home-showcase{display:none!important}
+.lullaby-bar{border-radius:0 0 24px 24px;border-width:2px;box-shadow:0 6px 0 color-mix(in srgb,var(--ui-edge) 22%,transparent),0 8px 25px #0003}
+html[data-display-theme] .lullaby-bar button{border-radius:17px;box-shadow:inset 0 2px 0 #ffffff55,0 3px 0 #0002;transition:transform .15s,box-shadow .15s}
+.lullaby-bar button:active{transform:translateY(2px);box-shadow:inset 0 2px 4px #0003!important}
+.lullaby-bar .lullaby-name{background:linear-gradient(115deg,color-mix(in srgb,var(--ui-button) 86%,#a8a0ff),var(--ui-button));gap:7px}
+.lullaby-name .ninni-moon{flex:none;width:43px;height:43px;filter:drop-shadow(0 2px 3px #0003)}
+.lullaby-name strong{font-family:ui-rounded,"Trebuchet MS",system-ui!important;font-weight:950!important;letter-spacing:.015em}
+.lullaby-bar .garden-home{background:color-mix(in srgb,var(--ui-button) 72%,#ffcd7a);border:2px solid var(--ui-edge);min-width:62px}
+.lullaby-bar .garden-home .ui-icon{width:25px;height:25px}
+.game-illustration{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.all-games-grid .world-card{border-width:2px}
+.all-games-grid .world-card:after{background:linear-gradient(0deg,#08142af5 0%,#08142a9c 23%,transparent 65%)}
+.all-games-grid .world-card strong{background:#07152bbd;padding:5px 10px;border-radius:14px;color:white!important;max-width:100%;font-family:ui-rounded,"Trebuchet MS",system-ui;text-shadow:0 2px 3px #000}
+.all-games-grid .game-symbol{display:none!important}
+#cosmic-menu footer{padding-top:6px;flex:none}
+#cosmic-menu .cosmic-shell{position:relative;isolation:isolate;overflow:hidden}
+#all-games-menu{isolation:isolate}
+#all-games-menu>header,#all-games-menu>.all-games-grid{position:relative;z-index:1}
+#cosmic-menu .cosmic-shell>header,#cosmic-menu .cosmic-title,#cosmic-menu .category-grid,#cosmic-menu footer{position:relative;z-index:1}
+#cosmic-menu .cosmic-title>span,#cosmic-menu .cosmic-title>h1,#cosmic-menu .cosmic-title>p,#all-games-menu header>div{width:fit-content;margin-left:auto;margin-right:auto;background:color-mix(in srgb,var(--ui-panel) 90%,transparent);border-radius:16px;padding:3px 15px}
+.storybook-sky{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;contain:layout paint}
+#cosmic-menu>.storybook-sky{position:fixed;top:var(--lullaby-height)}
+.sky-spark{position:absolute;left:var(--x);top:var(--y);font-style:normal;font-size:calc(var(--s) * 1.4);color:#ffe9ab;opacity:.65;text-shadow:0 0 7px #fff3b7;animation:sky-twinkle var(--t) ease-in-out var(--d) infinite alternate}
+@keyframes sky-twinkle{0%{opacity:.2;transform:scale(.6) translateY(0)}100%{opacity:1;transform:scale(1.15) translateY(-7px)}}
+.sky-friend{position:absolute;top:48px;width:clamp(64px,8vw,110px);height:clamp(64px,8vw,110px);filter:drop-shadow(0 0 17px #ffe1a450);animation:sky-float 6s ease-in-out infinite alternate}
+.sky-friend svg,.sky-fly svg,.sky-balloon svg{width:100%;height:100%;display:block}
+.sky-moon{left:5%}.sky-sun{right:5%;animation-delay:-3s}
+@keyframes sky-float{to{transform:translateY(12px) rotate(7deg)}}
+.sky-comet{position:absolute;top:5%;left:-30%;width:150px;height:3px;border-radius:100%;background:linear-gradient(90deg,transparent,#b6e7ff,#fff5ce);box-shadow:6px 0 12px #c4e9ff;opacity:0;transform:rotate(27deg);animation:sky-comet 19s linear infinite}
+.sky-comet:after{content:"";position:absolute;right:-4px;top:-3px;width:9px;height:9px;background:#fff2bd;border-radius:50%;box-shadow:0 0 14px white}
+.sky-comet.second{animation-delay:9s;top:13%;width:95px}
+@keyframes sky-comet{0%,73%{opacity:0;transform:translate(0,0) rotate(27deg)}74%{opacity:1}82%{opacity:1;transform:translate(135vw,30vh) rotate(27deg)}83%,100%{opacity:0;transform:translate(135vw,30vh) rotate(27deg)}}
+.sky-fly{position:absolute;left:-25%;top:24%;width:125px;height:80px;animation:sky-cross 37s linear infinite}
+.sky-plane{top:47%;width:160px;animation-duration:49s;animation-delay:10s}
+.sky-birds svg{animation:sky-float 1.1s ease-in-out infinite alternate}
+@keyframes sky-cross{0%,62%{transform:translateX(0);opacity:0}64%{opacity:1}96%{transform:translateX(140vw);opacity:1}97%,100%{transform:translateX(140vw);opacity:0}}
+.sky-balloon{position:absolute;right:10%;bottom:-180px;width:80px;height:130px;animation:sky-rise 43s linear 5s infinite}
+@keyframes sky-rise{0%,35%{transform:translate(0,0);opacity:0}36%{opacity:1}90%{transform:translate(-12vw,-125vh) rotate(-9deg);opacity:1}91%,100%{transform:translate(-12vw,-125vh);opacity:0}}
+#cosmic-menu[hidden] .storybook-sky *,#all-games-menu[hidden] .storybook-sky *,.sky-paused .storybook-sky *{animation-play-state:paused!important}
+html.display-still .storybook-sky *,html.display-still .ninni-moon{animation:none!important}
+html.display-still .sky-comet,html.display-still .sky-fly,html.display-still .sky-balloon{display:none}
+body.category-content .quick-menu{display:none!important}
+@media(max-width:650px){
+ .lullaby-bar{gap:3px;padding:4px}
+ .lullaby-bar button{min-width:39px;padding:3px}
+ .lullaby-bar .garden-home{min-width:47px}
+ .lullaby-name .ninni-moon{width:31px;height:35px}
+ .lullaby-name strong{font-size:11px}.lullaby-name small{font-size:8px}
+ .lullaby-bar .lullaby-name{gap:3px}
+ .sky-friend{top:72px;width:63px;height:63px}.sky-moon{left:2%}.sky-sun{right:2%}
+ .sky-spark:nth-child(n+41){display:none}
+ .all-games-grid .world-card strong{padding:4px 5px;font-size:12px;border-radius:10px}
+ .sky-balloon{width:60px;height:100px}.sky-fly{width:95px;height:60px}
+}
+@media(max-width:360px){.lullaby-name .ninni-moon{width:23px}.lullaby-name small{display:none}.lullaby-bar .garden-home{min-width:42px}.lullaby-bar small{font-size:8px}}
+@media(orientation:landscape) and (max-height:550px){
+ .sky-friend{top:5px;width:60px;height:60px}
+ .all-games-grid .world-card strong{padding:2px 8px;font-size:12px}
+ .lullaby-name .ninni-moon{width:37px;height:37px}
+ #cosmic-menu footer{display:none}
+}
+@media(prefers-reduced-motion:reduce){.storybook-sky *{animation:none!important}.sky-comet,.sky-fly,.sky-balloon{display:none}}
+
+@media(max-aspect-ratio:1/1){
+ html[data-display-theme] .has-lullaby-bar .art-frame{height:calc(var(--game-screen-height,100dvh) - var(--lullaby-height) - env(safe-area-inset-top))!important;top:calc(var(--lullaby-height) + env(safe-area-inset-top))!important;position:relative;isolation:isolate}
+ html[data-display-theme] .has-lullaby-bar .garden-art{object-fit:contain!important}
+ .has-lullaby-bar .art-frame:before{content:"";position:absolute;inset:-20px;z-index:-1;background:linear-gradient(#22354b66,#224e3a88),url("tree-reference.png") center/cover;filter:blur(16px);pointer-events:none}
+}
+
+html[data-display-theme] #mb-studio>.families,html[data-display-theme] #mb-studio>.all-sections{display:none!important}
+
+@media(max-aspect-ratio:1/1){html[data-display-theme] .has-lullaby-bar .garden{inset:calc(var(--lullaby-height) + env(safe-area-inset-top)) 0 0!important}html[data-display-theme] .has-lullaby-bar .art-frame{top:0!important}}

@@ -1,0 +1,22 @@
+html{width:100%;min-height:100%;background:var(--ui-bg,#14283f)}body{min-height:100dvh;margin:0}html:fullscreen{width:100%;height:100%;background:var(--ui-bg,#14283f)}
+#orchard,#cosmic-menu,#voice-stories,#all-games-menu{box-sizing:border-box;max-width:100vw;max-height:100dvh}
+#cosmic-menu[data-category=baris]{height:100dvh!important;min-height:0!important;overflow:auto!important;overscroll-behavior:contain;scroll-padding-top:8px}
+#cosmic-menu[data-category=baris] .cosmic-shell{width:100%;box-sizing:border-box;min-height:calc(100dvh - 30px);max-width:none!important}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:600px){
+html[data-display-theme] #cosmic-menu[data-category=baris]{padding:4px max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))!important}
+#cosmic-menu[data-category=baris] .cosmic-shell{padding:4px!important;min-height:calc(100dvh - 10px);border-radius:14px!important}
+#cosmic-menu[data-category=baris] .cosmic-shell>header{min-height:38px;max-height:40px;padding-right:54px;gap:6px}
+#cosmic-menu[data-category=baris] .cosmic-shell>header>span{display:none}
+#cosmic-menu[data-category=baris] .cosmic-back{min-height:36px;padding:5px 12px;font-size:12px}
+#cosmic-menu[data-category=baris] .cosmic-title{margin:2px 0 7px!important}
+#cosmic-menu[data-category=baris] .cosmic-title h1{font-size:22px!important}
+#cosmic-menu[data-category=baris] .category-grid{gap:8px!important}
+#cosmic-menu[data-category=baris] .discovery-card .category-picture{height:clamp(90px,27dvh,145px)!important}
+#cosmic-menu[data-category=baris] .discovery-card>strong{min-height:30px;padding:6px 9px 0;font-size:14px!important}
+#cosmic-menu[data-category=baris] .discovery-description{min-height:58px;padding:4px 9px 6px;font-size:11px;line-height:1.35}
+#cosmic-menu[data-category=baris] .tile-foot{padding:4px 9px!important;min-height:28px;font-size:11px}
+#cosmic-menu[data-category=baris] .tile-foot b{font-size:18px}
+.discovery-pager{padding:12px 0 4px;gap:12px}.discovery-pager button{min-height:40px;padding:6px 14px}
+#voice-stories>header{min-height:44px!important;padding-top:3px;padding-bottom:3px;gap:8px}#voice-stories>header button{min-height:36px;padding:5px 9px;font-size:12px}#voice-stories>header strong{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){#cosmic-menu{scroll-behavior:auto!important}}

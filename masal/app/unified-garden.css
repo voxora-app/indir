@@ -1,0 +1,9 @@
+/* Settings stay in the shared content dock; the apple home has no settings control. */
+html body .display-settings-trigger{display:none!important}
+html body:not(.has-bottom-controls) .display-settings-trigger{display:none!important}
+#all-games-menu .paint-entry-card>img{object-fit:cover;object-position:center}
+@media(orientation:landscape){#all-games-menu .all-games-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important}}
+/* Explicit apple feedback remains visible even when decorative sky motion is disabled. */
+html body .harvest-apple,html.display-still body .harvest-apple{z-index:2147482000!important;animation:apple-garden-drop 1.65s cubic-bezier(.35,.05,.76,.55) both!important;will-change:transform,opacity}
+@keyframes apple-garden-drop{0%{opacity:1;transform:translate(0,0) rotate(-6deg) scale(1)}65%{opacity:1;transform:translate(calc(var(--harvest-x)*.8),calc(var(--harvest-y)*.72)) rotate(18deg) scale(1.06)}76%{opacity:1;transform:translate(calc(var(--harvest-x)*.9),calc(var(--harvest-y)*.62)) rotate(25deg)}90%{opacity:1;transform:translate(var(--harvest-x),calc(var(--harvest-y)*.8)) rotate(var(--harvest-turn))}100%{opacity:0;transform:translate(var(--harvest-x),var(--harvest-y)) rotate(var(--harvest-turn))}}
+@media(prefers-reduced-motion:reduce){html body .harvest-apple,html.display-still body .harvest-apple{animation:apple-short-drop .6s ease-in both!important}@keyframes apple-short-drop{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(90px)}}}

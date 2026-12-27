@@ -1,0 +1,19 @@
+/* Global controls use one landscape layout, without manual fullscreen buttons. */
+[data-lull-full],[data-screen-full],.cosmic-full,#expandBtn,[data-fullscreen],[data-full]{display:none!important}
+#landscape-guide[hidden]{display:none!important}
+#landscape-guide{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:28px;text-align:center;color:#fff8dc;background:radial-gradient(circle at 20% 15%,#845da6,#293e70 60%,#19344e);font-family:ui-rounded,'Trebuchet MS',system-ui}
+#landscape-guide>div{max-width:400px}#landscape-guide svg{width:min(260px,75vw);filter:drop-shadow(0 10px 15px #17294a88)}#landscape-guide h1{font-size:clamp(26px,6vw,36px);line-height:1.2;text-shadow:0 3px 0 #28344c}#landscape-guide p{font-size:20px}#landscape-guide strong{color:#ffe283}#landscape-guide small{display:block;color:#e5e9ff;line-height:1.5;font-size:14px}.landscape-needed{overflow:hidden!important}
+html[data-display-theme] .game-screen-toolbar{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+html[data-display-theme] .game-menu-immersive .game-screen-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html[data-display-theme] .drawing-immersive .game-screen-toolbar{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+html[data-display-theme] .game-screen-toolbar button{border:2px solid #ffffffa8!important;box-shadow:inset 0 2px 0 #fff5,0 3px 0 #0003;transition:transform .12s;min-height:52px;color:#172e48!important;font-weight:900}
+html[data-display-theme] .game-screen-toolbar button:active{transform:translateY(3px);box-shadow:inset 0 2px 4px #0003}
+html[data-display-theme] [data-screen-back]{background:#ffce8b!important}
+html[data-display-theme] [data-screen-menu],html[data-display-theme] [data-draw-templates]{background:#a9ddff!important}
+html[data-display-theme] [data-screen-pause],html[data-display-theme] [data-draw-settings]{background:#bdeac2!important}
+html[data-display-theme] [data-screen-restart],html[data-display-theme] [data-draw-save]{background:#f3bad7!important}
+html[data-display-theme] [data-screen-settings]{background:#d8c9ff!important}
+.game-screen-toolbar .ui-icon{width:27px!important;height:27px!important;filter:drop-shadow(0 1px 0 #fff8)}
+.lullaby-bar [data-lull-play]{background:#bdeac2!important;color:#193e39!important}.lullaby-bar [data-lull-stop]{background:#ffc7ba!important;color:#623643!important}.lullaby-bar [data-lull-timer]{background:#d8c9ff!important;color:#3c3668!important}.lullaby-bar .garden-home{background:#ffdf9e!important;color:#513f2d!important}
+@media(orientation:landscape){#all-games-menu .all-games-grid{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}html[data-display-theme] #cosmic-menu[data-category="games"] .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:minmax(0,1fr)!important}}
+@media(orientation:landscape) and (max-height:550px){html[data-display-theme] .game-screen-toolbar{width:132px;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px;padding:6px}html[data-display-theme] .game-screen-toolbar button{min-height:50px;padding:5px!important}html[data-display-theme] .game-screen-toolbar button:last-child{grid-column:1/-1;flex-direction:row;gap:8px}html[data-display-theme] .game-screen-toolbar button span{font-size:11px!important}html[data-display-theme] body.game-immersive #mb-studio .studio-main,html[data-display-theme] body.game-menu-immersive #mb-studio .studio-main{right:calc(144px + env(safe-area-inset-right))!important}html[data-display-theme] .drawing-immersive .studio{right:calc(144px + env(safe-area-inset-right))!important}.lullaby-bar .lullaby-name{flex:1}.lullaby-bar .ninni-moon{width:31px;height:31px}.lullaby-bar button{min-width:48px}.all-games-grid{gap:8px!important}}

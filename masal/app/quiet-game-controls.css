@@ -1,0 +1,12 @@
+
+html body:is(.game-immersive,.game-library-open,.game-menu-immersive,.painting-host-open) #controls-trigger{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-width:44px!important;padding:10px!important;border-radius:50%!important;gap:0!important;opacity:.52!important;background:color-mix(in srgb,var(--ui-panel,#14283f) 58%,transparent)!important;border:1px solid color-mix(in srgb,var(--ui-edge,#fff) 45%,transparent)!important;box-shadow:0 2px 8px #0002!important;backdrop-filter:blur(5px);transition:opacity .15s,background .15s}
+html body:is(.game-immersive,.game-library-open,.game-menu-immersive,.painting-host-open) #controls-trigger span{display:none!important}
+html body:is(.game-immersive,.game-library-open,.game-menu-immersive,.painting-host-open) #controls-trigger:is(:hover,:focus-visible,[aria-expanded=true]){opacity:1!important}
+html body #controls-trigger .control-menu-symbol{width:22px;height:22px}
+html[data-display-theme] body.game-immersive #mb-studio:has(iframe[data-collection="fairy-billiards"]){margin:0!important}
+#all-games-menu .paint-entry-card{isolation:isolate}
+#all-games-menu .paint-entry-card:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#fff5 45%,transparent 65%);transform:translateX(-130%);animation:painting-card-glint 11s ease-in-out infinite}
+#all-games-menu .paint-entry-card img{transition:filter .2s;object-position:center 57%}#all-games-menu .paint-entry-card:is(:hover,:focus-visible) img{filter:brightness(1.1) saturate(1.12)}
+@keyframes painting-card-glint{0%,80%{transform:translateX(-130%)}95%,100%{transform:translateX(130%)}}
+@media(prefers-reduced-motion:reduce){#all-games-menu .paint-entry-card:before{animation:none;display:none}}
+html.display-still #all-games-menu .paint-entry-card:before{animation:none;display:none}

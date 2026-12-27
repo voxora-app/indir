@@ -1,0 +1,5 @@
+html[data-display-theme] body.game-immersive #mb-studio:has(iframe[data-collection="fairytale-rally"]){margin:0!important}
+html[data-display-theme] body:is(.game-immersive,.game-library-open,.game-menu-immersive,.painting-host-open) #controls-trigger{opacity:1!important;background:var(--ui-panel,#24334f)!important;border:2px solid var(--ui-edge,#afdaf4)!important;box-shadow:0 3px 0 #0004,0 4px 14px #0004!important}
+
+html body.game-immersive #mb-studio:has(iframe[data-collection="shape-friends"]),html body.game-immersive #mb-studio:has(iframe[data-collection="number-fairies"]){margin:0!important}
+#mb-studio .palette button[data-color]{background:var(--paint-color)!important;opacity:1!important;min-height:44px;flex-shrink:0}#mb-studio .palette{flex-wrap:wrap!important}html body #cosmic-menu .category-picture img{display:block;opacity:1;visibility:visible;width:100%;height:100%;object-fit:cover}

@@ -1,0 +1,19 @@
+/* The four fruits are actual interactive layers over an apple-free garden plate. */
+html body .apple-hit{padding:0!important;border:0!important;background:none!important;clip-path:none!important;overflow:visible!important;touch-action:manipulation}
+html body .apple-hit>svg{display:block;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 7px 8px #42221155)}
+html body .apple-hit:focus-visible>svg{filter:drop-shadow(0 0 5px #fff1a6) drop-shadow(0 0 7px #fff)}
+html body .apple-hit:focus-visible:after{display:none!important}
+html body .image-control{display:none!important}
+.selected-orchard-fruit>svg{display:block;width:100%;height:100%;filter:drop-shadow(0 8px 5px #44200d44)}
+@keyframes selected-fruit-fall{0%{transform:translateY(0) rotate(0)}70%{transform:translateY(var(--fruit-fall)) rotate(15deg)}85%{transform:translateY(calc(var(--fruit-fall) - 24px)) rotate(20deg)}100%{transform:translate(18px,var(--fruit-fall)) rotate(24deg)}}
+html[data-display-theme] .has-lullaby-bar .art-frame:before{background-image:url('tree-four-background.png')!important}
+#cosmic-menu[data-category="masallar"] .category-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(10px,2vw,22px)}
+#cosmic-menu[data-category="masallar"] .category-tile{min-width:0;gap:10px}
+#cosmic-menu[data-category="masallar"] .category-picture{height:clamp(120px,36vh,330px);width:100%;background:var(--ui-button)}
+#cosmic-menu[data-category="masallar"] .category-picture img{object-fit:cover;object-position:center}
+#cosmic-menu[data-category="masallar"] .category-tile strong{font-family:ui-rounded,'Trebuchet MS',system-ui;font-weight:900}
+html body #controls-trigger{display:flex!important;opacity:1!important;width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;padding:10px!important;border-radius:50%!important;background:var(--ui-panel,#24334f)!important;color:var(--ui-text,#fff)!important;border:2px solid var(--ui-edge,#afdaf4)!important;box-shadow:0 3px 0 #0004,0 4px 14px #0004!important}
+html body #controls-trigger[hidden]{display:none!important}html body #controls-trigger span{display:none!important}
+#bottom-controls [data-control-group="sections"] .control-cells{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media(orientation:landscape) and (max-height:550px){#cosmic-menu[data-category="masallar"] .cosmic-title{margin:4px 0!important}#cosmic-menu[data-category="masallar"] .cosmic-title p,#cosmic-menu[data-category="masallar"] .cosmic-title>span,#cosmic-menu[data-category="masallar"] footer{display:none!important}#cosmic-menu[data-category="masallar"] .category-picture{height:clamp(80px,38vh,210px)}#cosmic-menu[data-category="masallar"] .category-tile{padding:8px;gap:5px}#cosmic-menu[data-category="masallar"] .tile-foot,#cosmic-menu[data-category="masallar"] .category-tile>small{display:none!important}}
+@media(orientation:landscape) and (max-height:550px){html[data-display-theme] .has-lullaby-bar .garden-art{object-fit:contain!important}.art-frame{background:#202c20}.art-frame:before{content:'';position:absolute;inset:-10%;background:url('tree-four-background.png') center/cover;filter:blur(18px) brightness(.7);pointer-events:none}.art-frame>.garden-art{position:relative}}

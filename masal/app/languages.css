@@ -1,0 +1,20 @@
+#language-trigger{position:fixed;top:max(9px,env(safe-area-inset-top));left:max(9px,env(safe-area-inset-left));z-index:100000;width:auto;min-width:66px;min-height:38px;border:1px solid #ffffff80;border-radius:16px;background:#102c40dd;color:white;font:700 13px system-ui;box-shadow:0 2px 9px #0005}
+body.cosmic-open #language-trigger,body.category-content #language-trigger,body.game-library-open #language-trigger,body.game-immersive #language-trigger,body.drawing-immersive #language-trigger,body.voice-stories-open #language-trigger{display:none}
+#language-picker{width:min(560px,calc(100vw - 28px));max-height:calc(100dvh - 30px);overflow:auto;box-sizing:border-box;border:2px solid var(--ui-edge,#b2dbdd);border-radius:22px;padding:18px;background:var(--ui-panel,#19334a);color:var(--ui-text,#fff)}
+#language-picker::backdrop{background:#061323bf}#language-picker header{display:flex;align-items:center;justify-content:space-between;gap:12px}#language-picker h2{font:750 22px system-ui;margin:0 0 14px}#language-picker button,.language-settings{min-height:44px;border:1px solid var(--ui-edge,#adcadb);border-radius:12px;background:var(--ui-button,#234765);color:var(--ui-text,#fff);font:650 16px system-ui;padding:8px 12px}.language-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.language-options [aria-pressed=true]{outline:3px solid #ffc94f;outline-offset:1px}#language-picker p{font:400 13px/1.5 system-ui;opacity:.85}.language-settings{margin:10px 0;width:100%}
+/* Translated captions sit below the artwork, never over its original lettering. */
+.apple-hit>.apple-language-label{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:max-content;max-width:145%;padding:4px 10px;margin-top:3px;border:1px solid #fff2c080;border-radius:10px;background:#163c35e8;color:#fff5d9;font:750 clamp(11px,1.2vw,16px)/1.2 ui-rounded,system-ui;text-align:center;pointer-events:none;box-shadow:0 2px 5px #0003}
+html[lang=tr] .apple-hit>.apple-language-label{display:none}
+/* One layout owns the apple geometry across themes, audio states and resizes. */
+html body #orchard .art-frame{width:100vw!important;height:100dvh!important;top:0!important;aspect-ratio:auto!important}
+html body #orchard .apple-hit{width:min(18vw,32dvh,245px)!important;height:calc(min(18vw,32dvh,245px) * 1.08)!important;top:32%!important;transform:translate(-50%,-50%)!important;margin:0!important;transition:filter .15s!important}
+html body #orchard .apple-hit[data-story=masallar]{left:24%!important}
+html body #orchard .apple-hit[data-story=ninni]{left:50%!important}
+html body #orchard .apple-hit[data-story=games]{left:76%!important}
+#language-picker{width:min(330px,calc(100vw - 28px));padding:14px;border-radius:16px}
+#language-picker h2{font-size:17px;margin:0}
+#language-picker header{margin-bottom:12px}
+#language-picker header button{min-width:36px;min-height:36px;padding:4px;font-size:16px}
+#global-language-select{width:100%;min-height:46px;border:1px solid var(--ui-edge,#adcadb);border-radius:11px;padding:8px 12px;background:var(--ui-button,#234765);color:var(--ui-text,#fff);font:650 16px system-ui}
+#language-picker p{font-size:11px;margin:10px 0 0}
+#language-trigger{min-width:54px;min-height:32px;border-radius:12px;font-size:11px;padding:4px 7px}

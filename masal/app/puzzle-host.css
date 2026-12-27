@@ -1,0 +1,1 @@
+html[data-display-theme] body.game-immersive #mb-studio:has(iframe[data-collection="potion-garden"]),html[data-display-theme] body.game-immersive #mb-studio:has(iframe[data-collection="memory-castle"]){margin:0!important}
