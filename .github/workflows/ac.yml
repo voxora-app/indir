@@ -20,6 +20,7 @@ jobs:
         run: |
           sha=$(git -C _kaynak rev-parse HEAD)
           [ "$sha" = "$(cat ac/.kaynak 2>/dev/null)" ] && { echo "guncel"; exit 0; }
+          if git -C _kaynak log -1 --format=%B | grep -q 'yalniz-android'; then echo "yalniz android yayini, web ayni kalir"; exit 0; fi
           pip install pillow
           (cd _kaynak && python3 -c "import setup; setup.web()")
           rm -rf ac && cp -r _kaynak/www ac && rm -rf _kaynak
